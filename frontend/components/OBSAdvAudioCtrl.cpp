@@ -84,11 +84,17 @@ OBSAdvAudioCtrl::OBSAdvAudioCtrl(QGridLayout *, obs_source_t *source_) : source(
 	mixer4 = new QCheckBox();
 	mixer5 = new QCheckBox();
 	mixer6 = new QCheckBox();
+	mixer7 = new QCheckBox();
+	mixer8 = new QCheckBox();
+	mixer9 = new QCheckBox();
+	mixer10 = new QCheckBox();
+	mixer11 = new QCheckBox();
+	mixer12 = new QCheckBox();
 
 	OBSBasic *main = OBSBasic::Get();
 
-	static_assert(MAX_AUDIO_MIXES == 6, "Number of mixer checkboxes must match MAX_AUDIO_MIXES");
-	const std::array<QCheckBox *, MAX_AUDIO_MIXES> mixerBoxes = {mixer1, mixer2, mixer3, mixer4, mixer5, mixer6};
+	static_assert(MAX_AUDIO_MIXES == 12, "Number of mixer checkboxes must match MAX_AUDIO_MIXES");
+	const std::array<QCheckBox *, MAX_AUDIO_MIXES> mixerBoxes = {mixer1, mixer2, mixer3, mixer4, mixer5, mixer6, mixer7, mixer8, mixer9, mixer10, mixer11, mixer12};
 	const std::array<QString, MAX_AUDIO_MIXES> trackLabels = getTrackLabels(main->Config());
 
 	sigs.emplace_back(handler, "activate", OBSSourceActivated, this);
