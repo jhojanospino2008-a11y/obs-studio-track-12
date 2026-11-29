@@ -44,7 +44,12 @@ function Package {
 
     Install-BuildDependencies -WingetFile "${ScriptHome}/.Wingetfile"
 
-    $GitDescription = Invoke-External git describe --tags --long
+    $GitDescription = '0.0.0-0-g0000000'
+    try {
+        $GitDescription = Invoke-External git describe --tags --long
+    } catch {
+        Log-Warning 'No git tags found in the repository, using fallback version 0.0.0.'
+    }
     $Tokens = ($GitDescription -split '-')
     $CommitVersion = $Tokens[0..$($Tokens.Count - 3)] -join '-'
     $CommitHash = $($Tokens[-1]).SubString(1)
