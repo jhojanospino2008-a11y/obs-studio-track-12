@@ -94,7 +94,8 @@ OBSAdvAudioCtrl::OBSAdvAudioCtrl(QGridLayout *, obs_source_t *source_) : source(
 	OBSBasic *main = OBSBasic::Get();
 
 	static_assert(MAX_AUDIO_MIXES == 12, "Number of mixer checkboxes must match MAX_AUDIO_MIXES");
-	const std::array<QCheckBox *, MAX_AUDIO_MIXES> mixerBoxes = {mixer1, mixer2, mixer3, mixer4, mixer5, mixer6, mixer7, mixer8, mixer9, mixer10, mixer11, mixer12};
+	const std::array<QCheckBox *, MAX_AUDIO_MIXES> mixerBoxes = {mixer1, mixer2, mixer3, mixer4,  mixer5,  mixer6,
+								     mixer7, mixer8, mixer9, mixer10, mixer11, mixer12};
 	const std::array<QString, MAX_AUDIO_MIXES> trackLabels = getTrackLabels(main->Config());
 
 	sigs.emplace_back(handler, "activate", OBSSourceActivated, this);
@@ -390,12 +391,13 @@ void OBSAdvAudioCtrl::SourceMonitoringChanged(bool enabled)
 
 void OBSAdvAudioCtrl::SourceMixersChanged(uint32_t mixers)
 {
-	setCheckboxState(mixer1, mixers & (1 << 0));
-	setCheckboxState(mixer2, mixers & (1 << 1));
-	setCheckboxState(mixer3, mixers & (1 << 2));
-	setCheckboxState(mixer4, mixers & (1 << 3));
-	setCheckboxState(mixer5, mixers & (1 << 4));
-	setCheckboxState(mixer6, mixers & (1 << 5));
+	const std::array<QCheckBox *, MAX_AUDIO_MIXES> mixerBoxes = {
+		mixer1, mixer2, mixer3, mixer4, mixer5, mixer6, mixer7, mixer8, mixer9, mixer10, mixer11, mixer12,
+	};
+
+	for (int i = 0; i < MAX_AUDIO_MIXES; i++) {
+		setCheckboxState(mixerBoxes[i], mixers & (1 << i));
+	}
 }
 
 /* ------------------------------------------------------------------------- */
